@@ -1,1 +1,44 @@
-{}
+{
+  "layout": {
+    "guest": "GUEST",
+    "login": "LOGIN",
+    "nav": {
+      "home": "HOME",
+      "matching": "MATCHING",
+      "mypage": "MYPAGE",
+      "shop": "SHOP"
+    },
+    "tabs": {
+      "home": "HOME",
+      "matching": "MATCHING",
+      "mypage": "MYPAGE",
+      "shop": "SHOP"
+    },
+    "appTitle": "Stellar Match",
+    "language": "LANGUAGE",
+    "event": "Event",
+    "news": "News",
+    "footer": "© 2026 Stellar Match. All Rights Reserved"
+  },
+  "home": {
+    "title": "Stellar Match",
+    "search": {
+      "helper": "태그로만 검색할 수 있어요"
+    },
+    "searchPlaceholder": "태그로 프로필을 찾아보세요",
+    "searchLabel": "태그로 프로필을 찾아보세요",
+    "newProfiles": "새로운 프로필",
+    "browseProfiles": "프로필 둘러보기",
+    "tags": {
+      "cute": "# 귀여운",
+      "active": "# 활발한",
+      "quiet": "# 조용한",
+      "cheerful": "# 발랄한"
+    },
+    "card": {
+      "badgeNew": "New",
+      "subtitleNew": "New",
+      "subtitleBrowse": "Browse"
+    }
+  }
+}

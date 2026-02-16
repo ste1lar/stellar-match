@@ -1,1 +1,44 @@
-{}
+{
+  "layout": {
+    "guest": "GUEST",
+    "login": "LOGIN",
+    "nav": {
+      "home": "HOME",
+      "matching": "MATCHING",
+      "mypage": "MYPAGE",
+      "shop": "SHOP"
+    },
+    "tabs": {
+      "home": "HOME",
+      "matching": "MATCHING",
+      "mypage": "MYPAGE",
+      "shop": "SHOP"
+    },
+    "appTitle": "Stellar Match",
+    "language": "LANGUAGE",
+    "event": "Event",
+    "news": "News",
+    "footer": "© 2026 Stellar Match. All Rights Reserved"
+  },
+  "home": {
+    "title": "Stellar Match",
+    "search": {
+      "helper": "タグでのみ検索できます"
+    },
+    "searchPlaceholder": "タグでプロフィールを検索",
+    "searchLabel": "タグでプロフィールを検索",
+    "newProfiles": "新しいプロフィール",
+    "browseProfiles": "プロフィールを見る",
+    "tags": {
+      "cute": "# 可愛い",
+      "active": "# 活発",
+      "quiet": "# 静か",
+      "cheerful": "# 元気"
+    },
+    "card": {
+      "badgeNew": "New",
+      "subtitleNew": "New",
+      "subtitleBrowse": "Browse"
+    }
+  }
+}

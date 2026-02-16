@@ -1,1 +1,44 @@
-{}
+{
+  "layout": {
+    "guest": "GUEST",
+    "login": "LOGIN",
+    "nav": {
+      "home": "HOME",
+      "matching": "MATCHING",
+      "mypage": "MYPAGE",
+      "shop": "SHOP"
+    },
+    "tabs": {
+      "home": "HOME",
+      "matching": "MATCHING",
+      "mypage": "MYPAGE",
+      "shop": "SHOP"
+    },
+    "appTitle": "Stellar Match",
+    "language": "LANGUAGE",
+    "event": "Event",
+    "news": "News",
+    "footer": "© 2026 Stellar Match. All Rights Reserved"
+  },
+  "home": {
+    "title": "Stellar Match",
+    "search": {
+      "helper": "Search by tags only"
+    },
+    "searchPlaceholder": "Search profiles by tag",
+    "searchLabel": "Search profiles by tag",
+    "newProfiles": "New profiles",
+    "browseProfiles": "Browse profiles",
+    "tags": {
+      "cute": "# Cute",
+      "active": "# Active",
+      "quiet": "# Quiet",
+      "cheerful": "# Cheerful"
+    },
+    "card": {
+      "badgeNew": "New",
+      "subtitleNew": "New",
+      "subtitleBrowse": "Browse"
+    }
+  }
+}

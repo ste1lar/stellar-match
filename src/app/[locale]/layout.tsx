@@ -5,19 +5,22 @@ import { notFound } from "next/navigation";
 import { Noto_Sans_JP, Noto_Sans_KR, Outfit } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+
+import { Sidebar, Aside, MobileHeader, BottomTabs } from "@/features/layout";
+import type { NavLabels } from "@/shared/config/navigation";
 
 const locales = ["ko", "en", "ja"] as const;
 
 const notoJP = Noto_Sans_JP({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
+  weight: ["400", "500", "700"],
   variable: "--font-noto-jp",
 });
 
 const notoKR = Noto_Sans_KR({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
+  weight: ["400", "500", "700"],
   variable: "--font-noto-kr",
 });
 
@@ -78,6 +81,30 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = (await import(`../../../messages/${locale}.json`))
     .default as Record<string, any>;
 
+  const tLayout = await getTranslations("layout");
+  const layoutStrings: {
+    guest: string;
+    login: string;
+    appTitle: string;
+    nav: NavLabels;
+  } = {
+    guest: tLayout("guest"),
+    login: tLayout("login"),
+    appTitle: tLayout("appTitle"),
+    nav: {
+      home: tLayout("nav.home"),
+      matching: tLayout("nav.matching"),
+      mypage: tLayout("nav.mypage"),
+      shop: tLayout("nav.shop"),
+    },
+  };
+  const secondaryPanelStrings = {
+    languageLabel: tLayout("language"),
+    eventLabel: tLayout("event"),
+    newsLabel: tLayout("news"),
+    footerText: tLayout("footer"),
+  };
+
   return (
     <html
       lang={locale}
@@ -86,7 +113,20 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <div className="min-h-dvh flex flex-col">{children}</div>
+          <div className="app-frame flex w-full min-w-0 md:h-dvh md:overflow-hidden">
+            <Sidebar
+              layoutStrings={layoutStrings}
+              secondaryPanelStrings={secondaryPanelStrings}
+            />
+            <div className="flex-1 min-w-0 flex flex-col relative md:h-dvh md:min-h-0">
+              <MobileHeader title={layoutStrings.appTitle} />
+              <main className="flex-1 min-w-0 pt-14 pb-20 md:pt-0 md:pb-0 md:overflow-y-auto md:min-h-0">
+                {children}
+              </main>
+              <BottomTabs navLabels={layoutStrings.nav} />
+            </div>
+            <Aside secondaryPanelStrings={secondaryPanelStrings} />
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>
